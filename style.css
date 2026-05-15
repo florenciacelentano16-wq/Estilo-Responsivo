@@ -1,0 +1,78 @@
+/* ========================================================
+   1. ESTILOS BASE / HASTA 600px (Mobile First)
+   ======================================================== */
+body {
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+  padding: 20px;
+  margin: 0;
+}
+
+/* Datos del libro: se muestran en una sola línea separados por punto y coma */
+.datos-libro {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.datos-libro li {
+  display: inline;
+}
+
+/* Inserción automática de punto y coma con espacio, excepto en el último ítem */
+.datos-libro li:not(:last-child)::after {
+  content: "; ";
+}
+
+/* Comportamiento fluido natural por defecto (sin columnas) */
+.contenedor-columnas,
+.contenido-libro {
+  display: block;
+}
+
+
+/* ========================================================
+   2. A PARTIR DE 600px (Diseño a 2 columnas y subcolumnas)
+   ======================================================== */
+@media (min-width: 600px) {
+  /* Los datos del libro vuelven a su formato de lista tradicional */
+  .datos-libro {
+    list-style: disc;
+    padding-left: 20px;
+  }
+  
+  .datos-libro li {
+    display: list-item;
+  }
+  
+  .datos-libro li:not(:last-child)::after {
+    content: ""; /* Eliminamos el punto y coma generado anteriormente */
+  }
+
+  /* El contenedor principal de la página se divide en 2 columnas */
+  .contenedor-columnas {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  /* Los tres apartados del libro pasan a mostrarse en 3 columnas */
+  .contenido-libro {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    list-style: none;
+    padding: 0;
+  }
+}
+
+
+/* ========================================================
+   3. A PARTIR DE 1200px (Diseño general a 3 columnas)
+   ======================================================== */
+@media (min-width: 1200px) {
+  /* Cambiamos la estructura general de la página a 3 columnas de igual tamaño */
+  .contenedor-columnas {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
